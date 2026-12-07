@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="10" fill="#1d3557"/>
-  <text x="4" y="50" font-family="Arial Black, sans-serif" font-weight="900" font-size="44" letter-spacing="-2">
-    <tspan fill="#00529B">Y</tspan><tspan fill="#F39C12">G</tspan>
-  </text>
+  <ellipse cx="32" cy="32" rx="28" ry="30" fill="#1a5c38" transform="rotate(-15, 32, 32)"/>
+  <ellipse cx="32" cy="32" rx="18" ry="20" fill="#2d8a56" transform="rotate(-15, 32, 32)"/>
+  <text x="32" y="38" font-family="Arial Black, sans-serif" font-weight="900" font-size="16"
+        fill="white" text-anchor="middle" letter-spacing="-1">YG</text>
 </svg>

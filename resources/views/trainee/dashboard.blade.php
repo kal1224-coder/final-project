@@ -18,10 +18,10 @@
 
     {{-- Welcome --}}
     @if($payment?->status === 'approved')
-    <div id="welcome-banner" class="bg-[#1d3557] text-white rounded-2xl p-6 flex items-center justify-between shadow transition-all duration-500">
+    <div id="welcome-banner" class="bg-[#1a5c38] text-white rounded-2xl p-6 flex items-center justify-between shadow transition-all duration-500">
         <div>
             <h1 class="text-xl font-bold">እንኳን ደህና መጡ፣ {{ Auth::user()->name }}!</h1>
-            <p class="text-blue-200 text-sm mt-1">YG Training and Consultancy</p>
+            <p class="text-green-200 text-sm mt-1">YG Training and Consultancy</p>
         </div>
         <span class="bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-full">✓ Approved</span>
     </div>
@@ -39,10 +39,10 @@
         }, 60000); // 1 minute
     </script>
     @else
-    <div class="bg-[#1d3557] text-white rounded-2xl p-6 flex items-center justify-between shadow">
+    <div class="bg-[#1a5c38] text-white rounded-2xl p-6 flex items-center justify-between shadow">
         <div>
             <h1 class="text-xl font-bold">እንኳን ደህና መጡ፣ {{ Auth::user()->name }}!</h1>
-            <p class="text-blue-200 text-sm mt-1">YG Training and Consultancy</p>
+            <p class="text-green-200 text-sm mt-1">YG Training and Consultancy</p>
         </div>
         @if($payment?->status === 'pending')
             <span class="bg-amber-400 text-white text-xs font-bold px-4 py-2 rounded-full">⏳ Pending Review</span>
@@ -66,7 +66,7 @@
                     <h3 class="font-bold text-gray-800">{{ $advert->title }}</h3>
                     <p class="text-sm text-gray-500 mt-1 line-clamp-2 flex-1">{{ $advert->note }}</p>
                     <button onclick="openAdvertModal('{{ addslashes($advert->title) }}', '{{ addslashes($advert->note) }}', '{{ $advert->image ? asset('storage/' . $advert->image) : '' }}')"
-                            class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition self-start">
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1a5c38] hover:text-[#134429] transition self-start">
                         More <i class="fas fa-arrow-right text-[10px]"></i>
                     </button>
                 </div>
@@ -81,7 +81,7 @@
     <div x-data="{ open: false }">
 
         <button @click="open = !open"
-                class="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-7 py-3.5 rounded-full shadow-lg transition text-sm">
+                class="inline-flex items-center gap-3 bg-[#1a5c38] hover:bg-[#134429] text-white font-semibold px-7 py-3.5 rounded-full shadow-lg transition text-sm">
             <i class="fas fa-user-plus"></i>
             Register to Training
         </button>
@@ -90,7 +90,7 @@
         <div x-show="open" x-transition
              class="mt-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 max-w-lg">
             <h3 class="text-base font-bold text-slate-800 mb-5">
-                <i class="fas fa-clipboard-list text-blue-500 mr-2"></i>Training Registration Form
+                <i class="fas fa-clipboard-list text-[#1a5c38] mr-2"></i>Training Registration Form
             </h3>
 
             <form action="{{ route('payment.submit') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
@@ -99,14 +99,14 @@
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
                     <input type="text" name="full_name" value="{{ old('full_name', Auth::user()->name) }}" required
-                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c38]">
                     @error('full_name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
                     <input type="text" name="phone" value="{{ old('phone') }}" required placeholder="+251 9XX XXX XXX"
-                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c38]">
                     @error('phone')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                 </div>
 
@@ -125,7 +125,7 @@
 
             <div class="mt-6">
             {{-- Training Price --}}
-            <div class="mb-4 bg-gradient-to-r from-[#1a1a2e] via-[#16213e] to-[#0f3460] text-white rounded-xl p-4 flex items-center justify-between shadow-lg border border-white/10">
+            <div class="mb-4 bg-gradient-to-r from-[#1a5c38] via-[#1e6b42] to-[#134429] text-white rounded-xl p-4 flex items-center justify-between shadow-lg border border-white/10">
                 <div>
                     <p class="text-xs text-slate-300 font-medium uppercase tracking-widest">{{ $pricingLabel }}</p>
                     <p class="text-2xl font-extrabold mt-0.5 text-amber-400">ETB {{ number_format($trainingPrice) }}</p>
@@ -136,25 +136,25 @@
             </div>
 
             {{-- Payment Account Info --}}
-            <div class="mt-5 bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm">
-                <p class="font-bold text-blue-800 mb-3 flex items-center gap-2">
+            <div class="mt-5 bg-green-50 border border-green-200 rounded-xl p-4 text-sm">
+                <p class="font-bold text-[#1a5c38] mb-3 flex items-center gap-2">
                     <i class="fas fa-info-circle"></i> Pay to this account
                 </p>
                 <div class="space-y-2 text-slate-700">
-                    <div class="flex items-center justify-between bg-white rounded-lg px-3 py-2 border border-blue-100">
+                    <div class="flex items-center justify-between bg-white rounded-lg px-3 py-2 border border-green-100">
                         <span class="text-xs text-slate-500">Bank Account</span>
                         <span class="font-mono font-bold tracking-wide">1000222315917</span>
                     </div>
-                    <div class="flex items-center justify-between bg-white rounded-lg px-3 py-2 border border-blue-100">
+                    <div class="flex items-center justify-between bg-white rounded-lg px-3 py-2 border border-green-100">
                         <span class="text-xs text-slate-500">Account Name</span>
                         <span class="font-semibold">Zekarias Getachew</span>
                     </div>
-                    <div class="flex items-center justify-between bg-white rounded-lg px-3 py-2 border border-blue-100">
+                    <div class="flex items-center justify-between bg-white rounded-lg px-3 py-2 border border-green-100">
                         <span class="text-xs text-slate-500">Telebirr</span>
                         <span class="font-mono font-bold tracking-wide">0930858986</span>
                     </div>
                 </div>
-                <p class="text-xs text-blue-600 mt-3">After payment, upload your screenshot above.</p>
+                <p class="text-xs text-[#1a5c38] mt-3">After payment, upload your screenshot above.</p>
             </div>
         </div>
     </div>

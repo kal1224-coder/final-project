@@ -12,12 +12,12 @@
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Title</label>
             <input type="text" name="title" required
-                   class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c38]">
         </div>
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Messages</label>
             <input type="text" name="note" required
-                   class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c38]">
         </div>
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Image</label>
@@ -25,7 +25,7 @@
                    class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm">
         </div>
         <div class="md:col-span-3">
-            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition">
+            <button type="submit" class="bg-[#1a5c38] hover:bg-[#134429] text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition">
                 <i class="fas fa-plus mr-2"></i> Add
             </button>
         </div>
@@ -47,7 +47,7 @@
             <h3 class="font-bold text-slate-800">{{ $advert->title }}</h3>
             <p class="text-sm text-slate-500 mt-1 line-clamp-2">{{ $advert->note }}</p>
             <button onclick="openAdvertModal('{{ addslashes($advert->title) }}', '{{ addslashes($advert->note) }}', '{{ $advert->image ? asset('storage/' . $advert->image) : '' }}')"
-                    class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 transition">
+                    class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#1a5c38] hover:text-[#134429] transition">
                 More <i class="fas fa-arrow-right text-[10px]"></i>
             </button>
             <div class="flex gap-2 mt-3">
@@ -84,12 +84,12 @@
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Title</label>
                 <input type="text" name="title" id="editAdvertTitle" required
-                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c38]">
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">Message</label>
                 <textarea name="note" id="editAdvertNote" required rows="3"
-                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c38]"></textarea>
             </div>
             <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">New Image (optional)</label>
@@ -98,7 +98,7 @@
             </div>
             <div class="flex gap-3 pt-2">
                 <button type="submit"
-                        class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl text-sm font-semibold transition">
+                        class="flex-1 bg-[#1a5c38] hover:bg-[#134429] text-white py-2.5 rounded-xl text-sm font-semibold transition">
                     Save Changes
                 </button>
                 <button type="button" onclick="closeAdvertEdit()"

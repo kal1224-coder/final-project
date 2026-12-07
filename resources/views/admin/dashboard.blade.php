@@ -7,17 +7,17 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
     <a href="{{ route('admin.trainees') }}"
-       class="stat-card card-glow relative bg-gradient-to-br from-blue-500 to-blue-700 text-white p-6 rounded-2xl shadow-lg overflow-hidden group cursor-pointer">
+       class="stat-card relative bg-gradient-to-br from-[#1a5c38] to-[#2d8a56] text-white p-6 rounded-2xl shadow-lg overflow-hidden group cursor-pointer">
         <div class="absolute -right-5 -top-5 w-24 h-24 bg-white/10 rounded-full group-hover:scale-110 transition-transform duration-300"></div>
         <div class="absolute right-2 -bottom-8 w-32 h-32 bg-white/5 rounded-full"></div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-blue-200 mb-1">All Trainees</p>
+        <p class="text-xs font-semibold uppercase tracking-widest text-green-200 mb-1">All Trainees</p>
         <h3 class="text-4xl font-extrabold">{{ $totalTrainees }}</h3>
-        <p class="text-xs text-blue-200 mt-2">Registered users</p>
+        <p class="text-xs text-green-200 mt-2">Registered users</p>
         <i class="fas fa-users text-4xl text-white/20 absolute right-6 bottom-5 group-hover:text-white/40 transition-all duration-300"></i>
     </a>
 
     <a href="{{ route('admin.payments.index') }}"
-       class="stat-card card-glow relative bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-6 rounded-2xl shadow-lg overflow-hidden group cursor-pointer">
+       class="stat-card relative bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-6 rounded-2xl shadow-lg overflow-hidden group cursor-pointer">
         <div class="absolute -right-5 -top-5 w-24 h-24 bg-white/10 rounded-full group-hover:scale-110 transition-transform duration-300"></div>
         <div class="absolute right-2 -bottom-8 w-32 h-32 bg-white/5 rounded-full"></div>
         <p class="text-xs font-semibold uppercase tracking-widest text-emerald-200 mb-1">Approved Payments</p>
@@ -27,7 +27,7 @@
     </a>
 
     <a href="{{ route('admin.payments.index') }}"
-       class="stat-card card-glow relative bg-gradient-to-br from-orange-400 to-amber-600 text-white p-6 rounded-2xl shadow-lg overflow-hidden group cursor-pointer">
+       class="stat-card relative bg-gradient-to-br from-orange-400 to-amber-600 text-white p-6 rounded-2xl shadow-lg overflow-hidden group cursor-pointer">
         <div class="absolute -right-5 -top-5 w-24 h-24 bg-white/10 rounded-full group-hover:scale-110 transition-transform duration-300"></div>
         <div class="absolute right-2 -bottom-8 w-32 h-32 bg-white/5 rounded-full"></div>
         <p class="text-xs font-semibold uppercase tracking-widest text-orange-100 mb-1">Pending Payments</p>
@@ -37,22 +37,22 @@
     </a>
 
     <a href="{{ route('admin.materials.index') }}"
-       class="stat-card card-glow relative bg-gradient-to-br from-violet-500 to-purple-700 text-white p-6 rounded-2xl shadow-lg overflow-hidden group cursor-pointer">
+       class="stat-card relative bg-gradient-to-br from-[#134429] to-[#1a5c38] text-white p-6 rounded-2xl shadow-lg overflow-hidden group cursor-pointer">
         <div class="absolute -right-5 -top-5 w-24 h-24 bg-white/10 rounded-full group-hover:scale-110 transition-transform duration-300"></div>
         <div class="absolute right-2 -bottom-8 w-32 h-32 bg-white/5 rounded-full"></div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-violet-200 mb-1">Training Materials</p>
+        <p class="text-xs font-semibold uppercase tracking-widest text-green-200 mb-1">Training Materials</p>
         <h3 class="text-4xl font-extrabold">{{ $materialsCount }}</h3>
-        <p class="text-xs text-violet-200 mt-2">PDFs uploaded</p>
+        <p class="text-xs text-green-200 mt-2">PDFs uploaded</p>
         <i class="fas fa-file-pdf text-4xl text-white/20 absolute right-6 bottom-5 group-hover:text-white/40 transition-all duration-300"></i>
     </a>
 
 </div>
 
 {{-- ── Add Advert ── --}}
-<div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
+<div class="bg-white rounded-2xl border border-green-100 shadow-sm p-6">
     <div class="flex items-center gap-2 mb-5">
-        <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">
-            <i class="fas fa-bullhorn text-blue-500 text-sm"></i>
+        <div class="w-8 h-8 bg-green-50 rounded-lg flex items-center justify-center">
+            <i class="fas fa-bullhorn text-[#1a5c38] text-sm"></i>
         </div>
         <h2 class="text-base font-bold text-slate-800">Add Advert</h2>
     </div>
@@ -62,24 +62,24 @@
             <div>
                 <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Title</label>
                 <input type="text" name="title" placeholder="Enter title" required
-                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-300
-                              focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition bg-slate-50">
+                       class="w-full border border-green-100 rounded-xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-300
+                              focus:outline-none focus:ring-2 focus:ring-[#1a5c38] focus:border-transparent transition bg-green-50/40">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Note</label>
                 <input type="text" name="note" placeholder="Enter note" required
-                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-300
-                              focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition bg-slate-50">
+                       class="w-full border border-green-100 rounded-xl px-4 py-2.5 text-sm text-slate-800 placeholder-slate-300
+                              focus:outline-none focus:ring-2 focus:ring-[#1a5c38] focus:border-transparent transition bg-green-50/40">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Image</label>
                 <input type="file" name="image" accept="image/*"
-                       class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm bg-slate-50 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100">
+                       class="w-full border border-green-100 rounded-xl px-4 py-2 text-sm bg-green-50/40 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-green-100 file:text-[#1a5c38] hover:file:bg-green-200">
             </div>
         </div>
         <div class="mt-4">
             <button type="submit"
-                    class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold shadow-md shadow-blue-200 transition-all duration-200 hover:shadow-lg hover:shadow-blue-300">
+                    class="inline-flex items-center gap-2 bg-[#1a5c38] hover:bg-[#134429] text-white px-6 py-2.5 rounded-xl text-sm font-semibold shadow-md transition-all duration-200">
                 <i class="fas fa-plus text-xs"></i> Add Advert
             </button>
         </div>
@@ -87,12 +87,11 @@
 </div>
 
 {{-- ── Trainees Table ── --}}
-<div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+<div class="bg-white rounded-2xl border border-green-100 shadow-sm overflow-hidden">
 
-    {{-- Table Header --}}
-    <div class="px-6 py-4 flex items-center justify-between border-b border-slate-100">
+    <div class="px-6 py-4 flex items-center justify-between border-b border-green-100">
         <div class="flex items-center gap-3">
-            <div class="w-8 h-8 bg-slate-800 rounded-lg flex items-center justify-center">
+            <div class="w-8 h-8 bg-[#1a5c38] rounded-lg flex items-center justify-center">
                 <i class="fas fa-users text-white text-xs"></i>
             </div>
             <div>
@@ -101,7 +100,7 @@
             </div>
         </div>
         <a href="{{ route('admin.trainees') }}"
-           class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 px-3.5 py-2 rounded-xl transition-all duration-200">
+           class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1a5c38] bg-green-50 hover:bg-green-100 px-3.5 py-2 rounded-xl transition-all duration-200">
             See All <i class="fas fa-arrow-right text-[10px]"></i>
         </a>
     </div>
@@ -109,7 +108,7 @@
     <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
             <thead>
-                <tr class="border-b border-slate-100 bg-slate-50/70">
+                <tr class="border-b border-green-50 bg-green-50/50">
                     <th class="px-6 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">#</th>
                     <th class="px-6 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Name</th>
                     <th class="px-6 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Email</th>
@@ -118,16 +117,16 @@
                     <th class="px-6 py-3.5 text-xs font-semibold text-slate-400 uppercase tracking-wider">Payment Status</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-50">
+            <tbody class="divide-y divide-green-50">
                 @forelse($recentTrainees as $i => $trainee)
-                <tr class="hover:bg-blue-50/40 transition-colors duration-150 group cursor-default">
+                <tr class="hover:bg-green-50/40 transition-colors duration-150 group cursor-default">
                     <td class="px-6 py-4 text-slate-300 text-xs font-mono">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</td>
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center text-xs font-bold text-slate-600 flex-shrink-0">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#1a5c38] to-[#2d8a56] flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
                                 {{ strtoupper(substr($trainee->name, 0, 1)) }}
                             </div>
-                            <span class="font-semibold text-slate-800 group-hover:text-blue-700 transition-colors">{{ $trainee->name }}</span>
+                            <span class="font-semibold text-slate-800 group-hover:text-[#1a5c38] transition-colors">{{ $trainee->name }}</span>
                         </div>
                     </td>
                     <td class="px-6 py-4 text-slate-500 text-xs">{{ $trainee->email }}</td>
@@ -158,7 +157,7 @@
                 <tr>
                     <td colspan="6" class="px-6 py-16 text-center">
                         <div class="flex flex-col items-center gap-2">
-                            <i class="fas fa-users text-3xl text-slate-200"></i>
+                            <i class="fas fa-users text-3xl text-green-100"></i>
                             <p class="text-slate-400 text-sm">No trainees registered yet</p>
                         </div>
                     </td>

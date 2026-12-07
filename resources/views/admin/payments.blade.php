@@ -2,13 +2,13 @@
 @section('page-title', 'Payments')
 
 @section('content')
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-    <div class="p-5 border-b border-slate-100">
+<div class="bg-white rounded-2xl border border-green-100 shadow-sm overflow-hidden">
+    <div class="p-5 border-b border-green-100">
         <h2 class="text-lg font-bold text-slate-900">Payment Approvals</h2>
     </div>
     <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-            <thead class="bg-slate-50 text-slate-500 uppercase text-xs border-b border-slate-100">
+            <thead class="bg-green-50/50 text-slate-500 uppercase text-xs border-b border-green-100">
                 <tr>
                     <th class="px-6 py-3">Trainee</th>
                     <th class="px-6 py-3">Full Name</th>
@@ -19,9 +19,9 @@
                     <th class="px-6 py-3">Action</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100">
+            <tbody class="divide-y divide-green-50">
                 @forelse($payments as $payment)
-                <tr class="hover:bg-slate-50 transition">
+                <tr class="hover:bg-green-50/40 transition">
                     <td class="px-6 py-4">
                         <p class="font-semibold text-slate-800">{{ $payment->user->name }}</p>
                         <p class="text-xs text-slate-400">{{ $payment->user->email }}</p>
@@ -31,7 +31,7 @@
                     <td class="px-6 py-4 font-mono text-slate-700">{{ $payment->transaction_code }}</td>
                     <td class="px-6 py-4">
                         <a href="{{ asset('storage/' . $payment->screenshot) }}" target="_blank"
-                           class="inline-flex items-center gap-1 text-blue-600 hover:underline text-sm font-medium">
+                           class="inline-flex items-center gap-1 text-[#1a5c38] hover:underline text-sm font-medium">
                             <i class="fas fa-image"></i> View
                         </a>
                     </td>

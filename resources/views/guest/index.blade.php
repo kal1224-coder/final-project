@@ -10,63 +10,128 @@
             <h3 id="modalTitle" class="text-xl font-bold text-gray-800 mb-3"></h3>
             <p id="modalNote" class="text-sm text-gray-600 leading-relaxed whitespace-pre-line"></p>
             <button onclick="closeAdvertModal()"
-                    class="mt-5 w-full bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-sm font-semibold transition">
+                    class="mt-5 w-full bg-[#1a5c38] hover:bg-[#134429] text-white py-2.5 rounded-xl text-sm font-semibold transition">
                 Close
             </button>
         </div>
     </div>
 </div>
 
-<div class="max-w-7xl mx-auto px-4 py-8">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        @forelse($announcements as $announcement)
-            <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col">
-                @if($announcement->image)
-                    <img src="{{ asset('storage/' . $announcement->image) }}" class="h-48 w-full object-cover">
-                @endif
-                <div class="p-4 flex flex-col flex-1">
-                    <h3 class="font-bold text-gray-800">{{ $announcement->title }}</h3>
-                    <p class="text-sm text-gray-500 mt-1 line-clamp-2 flex-1">{{ $announcement->note }}</p>
-                    <button onclick="openAdvertModal('{{ addslashes($announcement->title) }}', '{{ addslashes($announcement->note) }}', '{{ $announcement->image ? asset('storage/' . $announcement->image) : '' }}')"
-                            class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition self-start">
-                        More <i class="fas fa-arrow-right text-[10px]"></i>
-                    </button>
-                </div>
-            </div>
-        @empty
-            <div class="col-span-3 text-center text-gray-400 py-12">No announcements yet.</div>
-        @endforelse
+{{-- ─── HERO ─── --}}
+<section class="relative overflow-hidden" style="min-height: 420px;">
+    {{-- Background image pinned to the right half --}}
+    <div class="absolute inset-0"
+         style="background: url('/hero.jpg') right center / 60% auto no-repeat, linear-gradient(to right, #e8f5ee 50%, #f0faf4 100%);">
+    </div>
+    {{-- Soft left-to-right fade so text area is clean --}}
+    <div class="absolute inset-0"
+         style="background: linear-gradient(to right, #e8f5ee 38%, rgba(232,245,238,0.7) 55%, transparent 75%);">
     </div>
 
-    {{-- Role-based quick-access buttons --}}
-    @auth
-        @if(Auth::user()->usertype === 'admin')
-            <div class="mt-10 flex justify-center">
-                <a href="{{ route('admin.trainees') }}"
-                   class="inline-flex items-center gap-3 bg-[#0b132b] hover:bg-[#162447] text-white font-semibold px-8 py-4 rounded-full shadow-lg transition-all duration-200 text-base">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    Go to Trainees
+    <div class="relative max-w-7xl mx-auto px-6 py-16 flex items-center" style="min-height: 420px;">
+        <div class="w-full md:w-1/2 space-y-5">
+            <p class="text-[#2d8a56] font-semibold text-sm tracking-wide">Learn • Practice • Grow</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
+                YG Training & Consultancy
+            </h1>
+            <p class="text-gray-700 font-semibold text-base leading-snug">
+                Online Training for Cosmetics, Chemical Products<br>and Related Industries
+            </p>
+            <p class="text-gray-500 text-sm leading-relaxed">
+                Gain practical skills with expert-designed courses, video lessons,
+                and downloadable books. Learn at your own pace and build
+                your future in the cosmetics and chemical industry.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+                <a href="{{ route('register') }}"
+                   class="bg-[#1a5c38] hover:bg-[#134429] text-white px-6 py-3 rounded-full font-semibold text-sm transition shadow-md">
+                    Explore Courses →
                 </a>
+                @auth
+                    @if(Auth::user()->usertype === 'user')
+                    <a href="{{ route('trainee.dashboard') }}"
+                       class="border-2 border-[#1a5c38] text-[#1a5c38] hover:bg-green-50 px-6 py-3 rounded-full font-semibold text-sm transition bg-white">
+                        Go to Training Center
+                    </a>
+                    @endif
+                    @if(Auth::user()->usertype === 'admin')
+                    <a href="{{ route('admin.trainees') }}"
+                       class="border-2 border-[#1a5c38] text-[#1a5c38] hover:bg-green-50 px-6 py-3 rounded-full font-semibold text-sm transition bg-white">
+                        Go to Trainees
+                    </a>
+                    @endif
+                @else
+                <a href="{{ route('login') }}"
+                   class="border-2 border-[#1a5c38] text-[#1a5c38] hover:bg-green-50 px-6 py-3 rounded-full font-semibold text-sm transition bg-white">
+                    View Our Packages
+                </a>
+                @endauth
             </div>
-        @endif
+        </div>
+    </div>
+</section>
 
-        @if(Auth::user()->usertype === 'user')
-            <div class="mt-10 flex justify-center">
-                <a href="{{ route('materials.index') }}"
-                   class="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-full shadow-lg transition-all duration-200 text-base">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                    </svg>
-                    Go to Training Center
-                </a>
+{{-- ─── FEATURES ─── --}}
+<section class="py-10 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 text-center">
+            @foreach([
+                ['fas fa-video', 'Video Courses', 'Learn at your own pace'],
+                ['fas fa-book', 'PDF & E-Books', 'Download and study anytime'],
+                ['fas fa-certificate', 'Certificate', 'Showcase your skills'],
+                ['fas fa-headset', 'Expert Support', 'We are here to help'],
+                ['fas fa-shield-alt', 'Secure Payment', 'Automatic & verified'],
+            ] as $f)
+            <div class="flex flex-col items-center gap-2 py-4">
+                <div class="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center">
+                    <i class="{{ $f[0] }} text-[#1a5c38] text-lg"></i>
+                </div>
+                <p class="font-semibold text-gray-800 text-xs sm:text-sm">{{ $f[1] }}</p>
+                <p class="text-gray-400 text-xs hidden sm:block">{{ $f[2] }}</p>
             </div>
-        @endif
-    @endauth
-</div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- ─── ANNOUNCEMENTS / COURSE CARDS ─── --}}
+@if($announcements->count() > 0)
+<section class="py-14 bg-[#f9fdf9] px-4">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <p class="text-[#2d8a56] text-xs font-semibold uppercase tracking-wider mb-1">Featured Courses</p>
+                <h2 class="text-2xl font-extrabold text-gray-900">Popular Training Programs</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            @foreach($announcements as $announcement)
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow flex flex-col">
+                @if($announcement->image)
+                    <img src="{{ asset('storage/' . $announcement->image) }}" class="h-44 w-full object-cover">
+                @else
+                    <div class="h-44 bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center">
+                        <i class="fas fa-flask text-4xl text-[#2d8a56]"></i>
+                    </div>
+                @endif
+                <div class="p-4 flex flex-col flex-1">
+                    <h3 class="font-bold text-gray-800 text-sm leading-snug">{{ $announcement->title }}</h3>
+                    <p class="text-gray-500 text-xs mt-1 line-clamp-2 flex-1">{{ $announcement->note }}</p>
+                    <div class="mt-3 flex items-center justify-between">
+                        <button onclick="openAdvertModal('{{ addslashes($announcement->title) }}', '{{ addslashes($announcement->note) }}', '{{ $announcement->image ? asset('storage/' . $announcement->image) : '' }}')"
+                                class="inline-flex items-center gap-1 text-xs font-semibold text-[#1a5c38] hover:text-[#134429] transition">
+                            View Details →
+                        </button>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 
 <script>
 function openAdvertModal(title, note, img) {
@@ -85,25 +150,6 @@ function closeAdvertModal() {
 document.getElementById('advertModal').addEventListener('click', function(e) {
     if (e.target === this) closeAdvertModal();
 });
-</script>
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyBaqB2Kb8MT-7_vBw-EHOP9hBO5gudhr9k",
-    authDomain: "yg-consultancy-and-training.firebaseapp.com",
-    projectId: "yg-consultancy-and-training",
-    storageBucket: "yg-consultancy-and-training.firebasestorage.app",
-    messagingSenderId: "190213430677",
-    appId: "1:190213430677:web:0c5973891ecbafb7ca2a9c"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
 </script>
 
 @endsection

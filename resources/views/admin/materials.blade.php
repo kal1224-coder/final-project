@@ -12,12 +12,12 @@
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Title</label>
             <input type="text" name="title" required
-                   class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c38]">
         </div>
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Description</label>
             <input type="text" name="description"
-                   class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c38]">
         </div>
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">PDF file</label>
@@ -25,7 +25,7 @@
                    class="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm">
         </div>
         <div class="md:col-span-3">
-            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition">
+            <button type="submit" class="bg-[#1a5c38] hover:bg-[#134429] text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition">
                 <i class="fas fa-upload mr-2"></i> Upload
             </button>
         </div>
@@ -33,13 +33,13 @@
 </div>
 
 {{-- Materials List --}}
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-    <div class="p-5 border-b border-slate-100">
+<div class="bg-white rounded-2xl border border-green-100 shadow-sm overflow-hidden">
+    <div class="p-5 border-b border-green-100">
         <h2 class="text-lg font-bold text-slate-900">All Materials</h2>
     </div>
     <div class="overflow-x-auto">
         <table class="w-full text-left text-sm">
-            <thead class="bg-slate-50 text-slate-500 uppercase text-xs border-b border-slate-100">
+            <thead class="bg-green-50/50 text-slate-500 uppercase text-xs border-b border-green-100">
                 <tr>
                     <th class="px-6 py-3">#</th>
                     <th class="px-6 py-3">Title</th>
@@ -49,9 +49,9 @@
                     <th class="px-6 py-3">Action</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100">
+            <tbody class="divide-y divide-green-50">
                 @forelse($materials as $i => $material)
-                <tr class="hover:bg-slate-50 transition">
+                <tr class="hover:bg-green-50/40 transition">
                     <td class="px-6 py-4 text-slate-400">{{ $i + 1 }}</td>
                     <td class="px-6 py-4 font-semibold text-slate-800">{{ $material->title }}</td>
                     <td class="px-6 py-4 text-slate-500 text-xs">{{ $material->description ?? '—' }}</td>
@@ -98,12 +98,12 @@
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1">Title</label>
                     <input type="text" name="title" id="editTitle" required
-                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c38]">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1">Description</label>
                     <input type="text" name="description" id="editDesc"
-                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1a5c38]">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1">New PDF</label>
@@ -112,7 +112,7 @@
                 </div>
             </div>
             <div class="flex gap-3 mt-6">
-                <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl text-sm font-semibold transition">
+                <button type="submit" class="flex-1 bg-[#1a5c38] hover:bg-[#134429] text-white py-2.5 rounded-xl text-sm font-semibold transition">
                     Save
                 </button>
                 <button type="button" onclick="closeEdit()"
